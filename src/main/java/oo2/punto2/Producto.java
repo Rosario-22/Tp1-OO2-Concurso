@@ -16,6 +16,7 @@ public abstract class Producto {
     double obtenerPrecio() {
         return precio;
     }
+
     public abstract double calcularSubtotalBebida(int cantidad);
 
     public abstract double calcularSubtotalPlato(int cantidad);

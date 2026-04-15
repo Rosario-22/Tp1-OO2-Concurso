@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Pedido.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">concurso</a> &gt; <a href="index.source.html" class="el_package">oo2.punto2</a> &gt; <span class="el_source">Pedido.java</span></div><h1>Pedido.java</h1><pre class="source lang-java linenums">package oo2.punto2;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import oo2.punto2.exception.PedidoConfirmadoException;
+import oo2.punto2.exception.PedidoVacioException;
+public class Pedido {
+
+    private List&lt;ItemPedido&gt; items;
+    private boolean confirmado;
+    TarjetaCredito tarjeta;
+    Propina propina; 
+
+<span class="fc" id="L15">    public Pedido() {</span>
+<span class="fc" id="L16">        this.items = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L17">        this.confirmado = false;</span>
+<span class="fc" id="L18">    }</span>
+
+    public void agregarItem(ItemPedido item) {
+<span class="pc bpc" id="L21" title="1 of 2 branches missed.">        if (confirmado) {</span>
+<span class="nc" id="L22">            throw new PedidoConfirmadoException(&quot;No se pueden agregar items a un pedido confirmado&quot;);</span>
+        }
+<span class="fc" id="L24">        items.add(item);</span>
+<span class="fc" id="L25">    }</span>
+
+    public void confirmarPedido() {
+<span class="pc bpc" id="L28" title="1 of 2 branches missed.">        if (items.isEmpty()) {</span>
+<span class="nc" id="L29">            throw new PedidoVacioException(&quot;No se puede confirmar un pedido vacío&quot;);</span>
+        }
+<span class="fc" id="L31">        confirmado = true;</span>
+<span class="fc" id="L32">    }</span>
+
+    public double calcularSubtotalBebidas() {
+<span class="fc" id="L35">        return items.stream()</span>
+<span class="fc" id="L36">                .mapToDouble(ItemPedido::calcularSubtotalBebidas)</span>
+<span class="fc" id="L37">                .sum();</span>
+    }
+
+    public double calcularSubtotalPlatos() {
+<span class="fc" id="L41">        return items.stream()</span>
+<span class="fc" id="L42">                .mapToDouble(ItemPedido::calcularSubtotalPlatos)</span>
+<span class="fc" id="L43">                .sum();</span>
+    }
+
+    double calcularTotalBruto(){
+<span class="nc" id="L47">        return calcularSubtotalBebidas() + calcularSubtotalPlatos();</span>
+    }
+    public void elegirPropina(Propina propina)  {
+<span class="fc" id="L50">        this.propina = propina; </span>
+<span class="fc" id="L51">    }</span>
+
+    public double calcularTotal(TarjetaCredito tarjeta) {
+<span class="fc" id="L54">        double subtotalBebidas = calcularSubtotalBebidas();</span>
+<span class="fc" id="L55">        double subtotalPlatos = calcularSubtotalPlatos();</span>
+<span class="fc" id="L56">        double totalBruto = subtotalBebidas + subtotalPlatos;</span>
+<span class="fc" id="L57">        double propinaCalculada = propina.calcularSobre(totalBruto);</span>
+<span class="fc" id="L58">        double totalConPropina = totalBruto + propinaCalculada;</span>
+<span class="fc" id="L59">        double descuento = tarjeta.calcularDescuento(subtotalPlatos, subtotalBebidas);</span>
+
+<span class="fc" id="L61">        return totalConPropina - descuento;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

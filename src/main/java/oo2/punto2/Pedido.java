@@ -56,7 +56,7 @@ public class Pedido {
         double totalBruto = subtotalBebidas + subtotalPlatos;
         double propinaCalculada = propina.calcularSobre(totalBruto);
         double totalConPropina = totalBruto + propinaCalculada;
-        double descuento = tarjeta.calcularDescuento(subtotalBebidas, subtotalPlatos);
+        double descuento = tarjeta.calcularDescuento(subtotalPlatos, subtotalBebidas);
 
         return totalConPropina - descuento;
     }

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Concurso.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">concurso</a> &gt; <a href="index.source.html" class="el_package">oo2.punto1</a> &gt; <span class="el_source">Concurso.java</span></div><h1>Concurso.java</h1><pre class="source lang-java linenums">package oo2.punto1;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+public class Concurso {
+<span class="fc" id="L9">    private List&lt;Participante&gt; participantes= new ArrayList&lt;&gt;();</span>
+    private LocalDate fechaInicio;
+    private LocalDate fechaFin;
+   
+<span class="fc" id="L13">    public Concurso(LocalDate fechaInicio, LocalDate fechaFin) {</span>
+<span class="fc" id="L14">        this.fechaInicio = fechaInicio;</span>
+<span class="fc" id="L15">        this.fechaFin = fechaFin;</span>
+<span class="fc" id="L16">    }</span>
+
+    //metodo para inscribir a un participante en el concurso, 
+    //verificando que la fecha de inscripción sea válida y otorgando puntos si se inscribe el primer día
+    public void  inscribirParticipante(Participante participante, LocalDate fechaActualInscripcion){
+        //Verifico si ya pasó la fecha de inscripción, si es así, muestro un mensaje. 
+<span class="fc bfc" id="L22" title="All 2 branches covered.">        if(fechaActualInscripcion.isAfter(fechaFin)){</span>
+<span class="fc" id="L23">            throw new ValidacionFechaException(&quot;La fecha de inscripción del concurso ha finalizado.&quot;);</span>
+        } 
+<span class="fc bfc" id="L25" title="All 2 branches covered.">        if (fechaActualInscripcion.isBefore(fechaInicio)) {</span>
+<span class="fc" id="L26">            throw new ValidacionFechaException(&quot;Aún no comienza el período de inscripción al concurso.&quot;);</span>
+        }
+<span class="fc" id="L28">        participantes.add(participante);</span>
+<span class="fc bfc" id="L29" title="All 2 branches covered.">        if (fechaActualInscripcion.isEqual(fechaInicio)) {</span>
+<span class="fc" id="L30">            participante.ganarPuntos(10);</span>
+        }
+<span class="fc" id="L32">    }</span>
+
+   // Método para obtener la cantidad de paeticipantes inscritos en el concurso
+    public int cantidadParticipantes() {
+<span class="fc" id="L36">    return participantes.size();</span>
+    }
+    
+    // Método para verificar si un participante específico está inscrito en el concurso
+    public boolean estaInscripto(Participante participante) {
+<span class="fc" id="L41">        return participantes.contains(participante);</span>
+    }
+
+    //Metodo para obtener al ganador del concurso,(el que contenga màs puntos)
+    public Participante obtenerGanador() {
+<span class="fc" id="L46">       return participantes.stream()</span>
+<span class="fc" id="L47">        .max(Comparator.comparingInt(Participante::cantidadDePuntos))</span>
+<span class="fc" id="L48">        .orElse(null);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
