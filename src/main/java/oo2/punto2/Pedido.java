@@ -51,11 +51,14 @@ public class Pedido {
     }
 
     public double calcularTotal(TarjetaCredito tarjeta) {
-        double totalBruto = this.calcularTotalBruto();
-
+        double subtotalBebidas = calcularSubtotalBebidas();
+        double subtotalPlatos = calcularSubtotalPlatos();
+        double totalBruto = subtotalBebidas + subtotalPlatos;
         double propinaCalculada = propina.calcularSobre(totalBruto);
         double totalConPropina = totalBruto + propinaCalculada;
+        double descuento = tarjeta.calcularDescuento(subtotalBebidas, subtotalPlatos);
 
-        return tarjeta.calcularDescuento(this, totalConPropina);
+        return totalConPropina - descuento;
     }
+
 }

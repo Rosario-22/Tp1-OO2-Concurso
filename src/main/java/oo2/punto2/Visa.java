@@ -4,12 +4,9 @@ total de las bebidas. */
 
 public class Visa extends TarjetaCredito {
 
-    private static final double DESCUENTO = 0.03;
-
-    @Override
-    public double calcularDescuento(Pedido pedido, double totalConPropina) {
-        double descuento = pedido.calcularSubtotalBebidas() * DESCUENTO;
-        return totalConPropina - descuento;
+    public static final double DESCUENTO = 0.03;
+    public double calcularDescuento(double subtotalPlatos, double subtotalBebidas) {
+        return subtotalBebidas * DESCUENTO; 
     }
 }
 

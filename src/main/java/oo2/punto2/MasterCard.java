@@ -3,10 +3,8 @@ package oo2.punto2;
 el costo total de los platos principales */
 public class MasterCard extends TarjetaCredito {
    
-    private static final double DESCUENTO = 0.02;
-
-    public double calcularDescuento(Pedido pedido, double totalconPropina) {
-        double des= pedido.calcularSubtotalPlatos() * DESCUENTO; 
-        return totalconPropina - des;
+    public static final double DESCUENTO = 0.02;
+    public double calcularDescuento(double subtotalPlatos, double subtotalBebidas) {
+        return subtotalPlatos * DESCUENTO; 
     }
 }

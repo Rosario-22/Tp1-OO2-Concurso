@@ -2,9 +2,9 @@ package oo2.punto2;
 
 public class SinDescuento extends TarjetaCredito {
 
-    @Override
-    public double calcularDescuento(Pedido pedido, double totalconPropina) {
-        return totalconPropina;
+    public static final double DESCUENTO = 0.0;
+    public double calcularDescuento(double subtotalPlatos, double subtotalBebidas) {
+        return 0; 
     }
 }
 

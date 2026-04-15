@@ -3,10 +3,8 @@ package oo2.punto2;
 descuento del 2% sobre el costo total (bebidas + platos principales) */
 public class ComarcaPlus extends TarjetaCredito{
    
-    private static final double DESCUENTO = 0.02;
-
-    public double calcularDescuento(Pedido pedido, double totalconPropina) {
-        double des = pedido.calcularTotalBruto() * DESCUENTO;
-        return totalconPropina - des; 
+    public static final double DESCUENTO = 0.02;
+    public double calcularDescuento(double subtotalPlatos, double subtotalBebidas) {
+        return (subtotalPlatos + subtotalBebidas) * DESCUENTO; 
     }
 }
